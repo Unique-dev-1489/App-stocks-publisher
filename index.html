@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Stocks Publisher</title>
+    <style>
+        /* --- Google Font Import --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        /* --- CSS Variables for Theme --- */
+        :root {
+            --neon-pink: #ff1493;
+            --neon-blue: #04d9ff;
+            --dark-bg: #0a0a1a;
+            --text-color: #f0f0f0;
+            --card-bg: rgba(20, 20, 40, 0.7);
+            --border-color: rgba(4, 217, 255, 0.3);
+        }
+
+        /* --- Global & Body Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            background-image:
+                linear-gradient(rgba(10, 10, 26, 0.95), rgba(10, 10, 26, 0.95)),
+                radial-gradient(circle at top left, var(--neon-pink), transparent 40%),
+                radial-gradient(circle at bottom right, var(--neon-blue), transparent 40%);
+            background-blend-mode: multiply;
+        }
+
+        /* --- Glassmorphism Card Style --- */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 
+                0 0 15px rgba(255, 20, 147, 0.3), 
+                0 0 30px rgba(4, 217, 255, 0.3),
+                inset 0 0 10px rgba(4, 217, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* --- Header Style --- */
+        .card-header h1 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--text-color);
+            text-shadow: 
+                0 0 5px var(--neon-pink), 
+                0 0 10px var(--neon-pink), 
+                0 0 20px var(--neon-blue);
+        }
+
+        /* --- Form Group Styles --- */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            color: var(--neon-blue);
+        }
+
+        input[type="text"],
+        input[type="url"],
+        input[type="email"] {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* --- Custom Radio Button Styles --- */
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .radio-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .radio-container input[type="radio"] {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-label {
+            color: var(--text-color);
+            position: relative;
+            padding-left: 30px;
+            font-weight: 300;
+        }
+
+        .radio-label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .radio-label::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%) scale(0);
+            width: 10px;
+            height: 10px;
+            background-color: var(--neon-pink);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-pink);
+            transition: transform 0.2s ease;
+        }
+
+        .radio-container input[type="radio"]:checked + .radio-label::before {
+            border-color: var(--neon-pink);
+        }
+
+        .radio-container input[type="radio"]:checked + .radio-label::after {
+            transform: translateY(-50%) scale(1);
+        }
+        
+        /* --- Submit Button Style --- */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* --- Footer Style --- */
+        .footer-message {
+            margin-top: 2rem;
+            font-size: 1rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        /* --- Toast Notification Style --- */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue);
+            opacity: 0;
+            visibility: hidden;
+            transition: bottom 0.5s ease, opacity 0.5s ease, visibility 0.5s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            bottom: 30px;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem;
+            }
+            .card {
+                padding: 2rem 1.5rem;
+            }
+            .card-header h1 {
+                font-size: 1.8rem;
+            }
+            .radio-group {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="card" role="main">
+        <div class="card-header">
+           <h1>App Stocks Publisher</h1>
+            <h1>Publish Your App</h1>
+        </div>
+        
+        <form id="app-form" aria-labelledby="form-title">
+            <div class="form-group">
+                <label for="app-name">App name</label>
+                <input type="text" id="app-name" name="app-name" placeholder="e.g., Neon Runner" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="app-icon">App icon link</label>
+                <input type="url" id="app-icon" name="app-icon" placeholder="https://example.com/icon.png" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="version-name">Version name</label>
+                <input type="text" id="version-name" name="version-name" placeholder="e.g., 1.0.2" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Category</label>
+                <div class="radio-group" role="radiogroup" aria-label="Category">
+                    <label class="radio-container">
+                        <input type="radio" id="category-game" name="category" value="Game" required checked>
+                        <span class="radio-label">Game</span>
+                    </label>
+                    <label class="radio-container">
+                        <input type="radio" id="category-app" name="category" value="App">
+                        <span class="radio-label">App</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="download-link">Download link</label>
+                <input type="url" id="download-link" name="download-link" placeholder="https://example.com/app.apk" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email-address">Your email address</label>
+                <input type="email" id="email-address" name="email-address" placeholder="you@example.com" required>
+            </div>
+            
+            <button type="submit" class="submit-btn">Submit for Publishing</button>
+        </form>
+    </main>
+
+    <footer class="footer-message" role="contentinfo">
+        <p>Your App Will Publish Soon 🔜😉</p>
+    </footer>
+    
+    <div id="toast-notification" class="toast" role="alert">
+        Email draft opened. Please review and send!
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const appForm = document.getElementById('app-form');
+            const toast = document.getElementById('toast-notification');
+
+            appForm.addEventListener('submit', function(event) {
+                // 1. Prevent the default form submission
+                event.preventDefault();
+
+                // 2. Gather all form values
+                const appName = document.getElementById('app-name').value;
+                const appIcon = document.getElementById('app-icon').value;
+                const versionName = document.getElementById('version-name').value;
+                const category = document.querySelector('input[name="category"]:checked').value;
+                const downloadLink = document.getElementById('download-link').value;
+                const submitterEmail = document.getElementById('email-address').value;
+
+                // 3. Prepare the mailto link components
+                const recipient = 'nboy13031@gmail.com';
+                const subject = `New App Submission: ${appName}`;
+                
+                const body = `
+New App Submission Details:
+---------------------------
+
+App Name: ${appName}
+App Icon Link: ${appIcon}
+Version Name: ${versionName}
+Category: ${category}
+Download Link: ${downloadLink}
+Submitter's Email: ${submitterEmail}
+
+---------------------------
+This email was generated by the App Publisher form.
+                `;
+
+                // 4. URL-encode the subject and body to make them safe for a URL
+                const encodedSubject = encodeURIComponent(subject);
+                const encodedBody = encodeURIComponent(body.trim());
+
+                // 5. Construct the final mailto link
+                const mailtoLink = `mailto:${recipient}?subject=${encodedSubject}&body=${encodedBody}`;
+
+                // 6. Open the user's default email client
+                window.location.href = mailtoLink;
+                
+                // 7. Show a friendly toast notification to guide the user
+                showToast();
+            });
+
+            function showToast() {
+                toast.classList.add('show');
+                
+                // Hide the toast after 5 seconds
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
